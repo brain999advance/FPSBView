@@ -1,0 +1,15 @@
+cmake_minimum_required(VERSION 3.20)
+project(FPSBView VERSION 0.1 LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+add_executable(FPSBView WIN32 src/main.cpp)
+target_compile_definitions(FPSBView PRIVATE UNICODE _UNICODE WIN32_LEAN_AND_MEAN NOMINMAX)
+target_link_libraries(FPSBView PRIVATE user32 gdi32 shell32)
+add_custom_command(TARGET FPSBView POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        ${CMAKE_SOURCE_DIR}/config.ini $<TARGET_FILE_DIR:FPSBView>/config.ini)
+if(MSVC)
+    target_compile_options(FPSBView PRIVATE /W4)
+else()
+    target_compile_options(FPSBView PRIVATE -Wall -Wextra -Wpedantic)
+endif()

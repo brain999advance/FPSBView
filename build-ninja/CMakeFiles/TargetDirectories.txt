@@ -1,0 +1,3 @@
+C:/Users/Брейн/Documents/FPS BView/build-ninja/CMakeFiles/FPSBView.dir
+C:/Users/Брейн/Documents/FPS BView/build-ninja/CMakeFiles/edit_cache.dir
+C:/Users/Брейн/Documents/FPS BView/build-ninja/CMakeFiles/rebuild_cache.dir
